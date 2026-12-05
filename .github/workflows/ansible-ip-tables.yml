@@ -16,12 +16,19 @@ jobs:
     Ansible:
         name: Ansible 
         continue-on-error: false
-        runs-on: self-hosted
+        runs-on: ubuntu-latest
         steps:
             - name: checkout-stuff
               uses: actions/checkout@v4 #Must have the "v" for  version  
             - name: run ansible 
               run: |
+                CLEAR_STUFF () {
+                unset KEY || true
+                unset TOKEN || true 
+                logout || true
+                }
+                trap CLEAR_STUFF EXIT 
+
                 ansible-playbook -i yaml/ansible/inventory.yml yaml/ansible/iptables-playbook.yml | tee >> $GITHUB_STEP_SUMMARY
 
     
