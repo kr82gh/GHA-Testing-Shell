@@ -22,13 +22,22 @@ jobs:
               uses: actions/checkout@v4 #Must have the "v" for  version  
             - name: run ansible 
               run: |
+                export KEY="Test KEY 1"
+                export TOKEN="Test TOKEN 1"
+                
+                echo $KEY
+                echo $TOKEN
+
                 CLEAR_STUFF () {
                 unset KEY || true
-                unset TOKEN || true 
-                logout || true
+                unset TOKEN || true
+                ls -lh
+                echo $KEY
+                echo $TOKEN 
                 }
                 trap CLEAR_STUFF EXIT 
 
                 ansible-playbook -i yaml/ansible/inventory.yml yaml/ansible/iptables-playbook.yml | tee >> $GITHUB_STEP_SUMMARY
+
 
     
