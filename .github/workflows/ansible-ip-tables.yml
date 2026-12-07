@@ -37,8 +37,5 @@ jobs:
                 export TOKEN="Test TOKEN 1"
                 echo "::add-mask::$TOKEN"
 
-                echo $KEY
-                echo $TOKEN
-
                 ansible-playbook -i yaml/ansible/inventory.yml yaml/ansible/iptables-playbook.yml | tee >> $GITHUB_STEP_SUMMARY
     
